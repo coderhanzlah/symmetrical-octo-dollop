@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Promises in JS
+        </title>
+    </head>
+    <body>
+        <p id="demo"></p>
+        <script>
+            function myDisplayer(some) {
+                document.getElementById("demo").innerHTML = some;
+            }
+
+            function sum(a,b){
+                var sum = a + b;
+                myDisplayer(sum)
+            }
+            function myPromiseFunction(a,b){
+                return new Promise(function(resolve, reject){
+                    var sum = a + b;
+                    if(typeof sum === "number"){
+                        resolve(sum);
+                    } else {
+                        reject("Error: Invalid input");
+                    }
+                });
+            }
+            myPromiseFunction(5, 5)
+                .then(function(value){
+                    myDisplayer("Sum is: " + value);
+                })
+                .catch(function(error){
+                    myDisplayer(error);
+                });
+             document.getElementById("demo").innerHTML = "Calculating sum...";
+        </script>
+    </body>
+</html>

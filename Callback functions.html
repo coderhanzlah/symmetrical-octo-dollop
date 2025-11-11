@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Callback functions
+        </title>
+    </head>
+    <body>
+         <p id="result"></p>
+         <script>
+            function myDisplayer(some){
+                document.getElementById("result").innerHTML = some;
+            }
+            function add(a, b, myCallback){
+                var sum = a + b;
+                myCallback(sum);
+            }
+            add(5, 5, myDisplayer);
+         </script>
+    </body>
+</html>

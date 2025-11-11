@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            JSON in JS
+        </title>
+    </head>
+    <body>
+        <p id="result"></p>
+        <script>
+           const jasonString = '{"name" : "muhammad hanzlah", "age": 20, "address" : "indonesia"}'
+               const jansonObject = JSON.parse(jasonString);
+                console.log(jansonObject);
+                console.log(jansonObject.name);
+                console.log(jansonObject.age);
+                document.getElementById("result").innerText = 'name : ' + jansonObject.name + ', age : ' + jansonObject.age;
+        </script>
+    </body>
+</html>
